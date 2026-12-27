@@ -42,7 +42,9 @@ Pergunte o que muda **o que será construído ou como será dividido**. O resto,
 - Para cada regra importante, peça ou proponha um exemplo com valores reais. "Desconto para pedidos grandes" parece claro até perguntar se R$ 500,00 exatos entram.
 - Pare quando as respostas deixarem de mudar as demandas. Em geral, uma rodada para porte pequeno e duas ou três para grande.
 
-**Quando o pedido supõe algo que não existe** (fala em "admin", mas não há login; o cliente "acompanha", mas não há tela), pergunte se entra agora. Sem resposta, deixe fora, registre como premissa com o risco concreto e coloque no topo da entrega, dizendo se sem isso o problema continua sem solução. O que foi pedido com todas as letras, como "mandar um e-mail", entra, mesmo que a base ainda não exista.
+**Quando o pedido supõe algo que não existe** (fala em "admin", mas não há login; o cliente "acompanha", mas não há tela), pergunte se entra agora. Sem resposta, deixe fora, registre como premissa com o risco concreto e coloque no topo da entrega, dizendo se sem isso o problema continua sem solução. O que foi pedido com todas as letras, como "mandar um e-mail", entra, mesmo que a base ainda não exista. Se depende de algo que ele excluiu ("aprova pelo link", mas "só a API"), entregue a parte possível e diga no topo da entrega o que falta.
+
+Exceção: se o pedido expõe à internet dados pessoais, dinheiro ou ações da equipe, a proteção mínima entra, mesmo sem ter sido pedida. Escolha a mais simples que resolva e registre como premissa.
 
 **Tecnologia sem preferência do usuário**: proponha uma, com motivo e custo. Confira versões, limites e preços na documentação atual; o que você lembra pode ter mudado.
 
@@ -54,8 +56,8 @@ Em projeto novo ou regra de negócio confusa, consulte [references/perguntas.md]
 
 Cada demanda entrega algo que se pode ver funcionando, atravessando as camadas necessárias. "Criar as tabelas", "criar a API" e "criar as telas" são camadas: nenhuma funciona sozinha e os erros de integração só aparecem no fim. Prefira "cliente se cadastra com e-mail e senha" e depois "cliente recupera a senha".
 
-- A primeira demanda é o caminho mais simples de ponta a ponta. Em projeto novo, inclui o mínimo de estrutura para rodar e testar.
-- Uma demanda deve caber em uma sessão de trabalho de um agente: **P** até 2h, **M** 2 a 4h, **G** 4 a 8h de trabalho humano equivalente. Acima de G, divida.
+- A primeira demanda é o caminho mais simples de ponta a ponta. Em projeto novo, inclui o mínimo de estrutura para rodar e testar; se também precisar de login e cadastros, avalie separá-los.
+- Uma demanda deve caber em uma sessão de trabalho de um agente: **P** até 2h, **M** 2 a 4h, **G** 4 a 8h de trabalho humano equivalente. Acima de G, divida. Mais de 8 atividades costuma ser sinal disso.
 - "Alguém" inclui o administrador, a operação ou outro sistema, não só o cliente final. Se uma parte pode ser usada ou verificada sozinha por um deles, ela é uma demanda: cadastrar o cupom é uma, usar o cupom no pedido é outra. Entregas menores são mais fáceis de revisar e de refazer.
 - Junte só o que não dá para verificar separado. Uma tabela sem nada que a use não é demanda.
 - Dependência só quando uma realmente precisa do resultado da outra.
@@ -69,7 +71,7 @@ Em produto com muita incerteza, detalhe só as primeiras demandas e liste o rest
 
 ## 4. Escrever
 
-Escreva no idioma do usuário. Escolha o formato:
+Escreva no idioma do usuário. Com duas ou mais demandas, leia antes [references/revisao.md](references/revisao.md): é mais barato evitar as lacunas do que achá-las depois. Escolha o formato:
 
 - **OpenSpec**, se o projeto já tem a pasta `openspec/` ou o usuário pediu: siga [references/openspec.md](references/openspec.md).
 - **Markdown simples**, nos demais casos:
@@ -109,7 +111,7 @@ Sem Node, confira à mão: todo critério citado em alguma atividade, dependênc
 
 O script só vê a forma. Releia cada demanda como se fosse quem vai implementar, sem esta conversa: onde você teria que adivinhar? Resolva, pergunte ou registre como premissa. Confira também a ordem dos comandos de verificação.
 
-Com várias demandas, compare umas com as outras: a segunda desfaz ou contradiz algo da primeira? Nomes, rotas e campos são os mesmos nas duas?
+Com duas ou mais demandas, em qualquer formato, faça a revisão de [references/revisao.md](references/revisao.md) antes de entregar. É ali que aparecem os erros que o validador não vê: uma demanda que usa o que só outra cria, falha sem destino, conta que não fecha, dado pessoal sem proteção definida. Vale também para uma demanda só que receba eventos de fora, trate dinheiro ou dados pessoais.
 
 ## 6. Entregar
 

@@ -84,6 +84,8 @@ for (const arquivo of arquivos) {
   if (corpo["critérios de aceite"] && !criterios.length) erro("nenhum critério no formato - **CA1** - ...");
   for (const n of new Set(criterios.filter((c, i) => criterios.indexOf(c) !== i))) erro(`CA${n} repetido`);
 
+  // "CA9 da 03" fala do critério de outra demanda, não desta.
+  corpo.atividades = corpo.atividades?.replace(/CA\d+(?:\s*(?:a|e|,|-|–)\s*CA\d+)*\s+da\s+(?:demanda\s+)?\d+/g, "");
   const linhas = (corpo.atividades ?? "").split("\n");
   const atividades = linhas.filter((l) => /^\s*- \[[ xX]\] /.test(l));
   if (corpo.atividades && !atividades.length) erro("nenhuma atividade no formato - [ ] ...");
@@ -95,7 +97,7 @@ for (const arquivo of arquivos) {
 
   const feitas = atividades.filter((l) => /\[[xX]\]/.test(l)).length;
   if (d.status === "concluida" && feitas < atividades.length) erro("concluida com atividades em aberto");
-  if (atividades.length > 12) avisos.push(`${arquivo}: ${atividades.length} atividades; talvez deva ser dividida`);
+  if (atividades.length > 8) avisos.push(`${arquivo}: ${atividades.length} atividades; veja se deve ser dividida`);
   for (const s of new Set(sobrasDeModelo(texto))) erro(`texto de modelo esquecido: <${s}>`);
 
   if (d.id) demandas.set(d.id, { ...d, depende_de: d.depende_de ?? [], arquivo, feitas, total: atividades.length });

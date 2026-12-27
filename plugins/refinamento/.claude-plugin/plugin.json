@@ -1,6 +1,6 @@
 {
   "name": "refinamento",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Refina ideias de projeto, funcionalidades e bugs em demandas prontas para outro agente implementar.",
   "author": { "name": "Lucas Favaretto" }
 }

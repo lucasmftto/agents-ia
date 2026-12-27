@@ -2,7 +2,7 @@
 
 Skill para o Claude Code que transforma uma ideia, uma funcionalidade ou um bug em demandas prontas para outro agente implementar.
 
-Ela lê o projeto, faz as perguntas que mudam o resultado, divide o trabalho em entregas e grava arquivos `.md` com critérios de aceite e lista de atividades. Não altera o código.
+Ela lê o projeto, faz as perguntas que mudam o resultado, divide o trabalho em entregas e grava arquivos `.md` com critérios de aceite e lista de atividades. Antes de entregar, pede a um subagente que não participou da escrita uma revisão em busca de lacunas entre as demandas. Não altera o código.
 
 ## Instalar
 
@@ -54,7 +54,14 @@ Implemente a demanda refinamento/<nome-curto>/01-<entrega>.md
 
 O andamento fica no próprio arquivo: `pronta`, `bloqueada`, `em-andamento` ou `concluida`.
 
-Veja resultados reais em [exemplos/](exemplos/): um [projeto novo](exemplos/emprestimo-ferramentas/README.md) e um [bug](exemplos/desconto-500-exatos/01-desconto-em-pedido-de-500-exatos.md).
+Veja exemplos em [exemplos/](exemplos/):
+
+- [Bug](exemplos/desconto-500-exatos/01-desconto-em-pedido-de-500-exatos.md)
+- [Funcionalidade simples](exemplos/listar-pedidos-cliente/01-listar-pedidos-do-cliente.md)
+- [Projeto novo](exemplos/emprestimo-ferramentas/README.md)
+- [Projeto novo complexo](exemplos/agendamento-clinicas/README.md)
+
+Os dois projetos foram gerados por uma versão anterior e corrigidos depois com a revisão cruzada.
 
 ## Requisitos
 

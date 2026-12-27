@@ -55,3 +55,17 @@ test("pega bug sem seção Bug", () => falha({ "01-a.md": demanda({ tipo: "bug" 
 test("pega texto de modelo", () => falha({ "01-a.md": demanda({ extra: "<resultado com valores>" }) }, /texto de modelo/));
 test("pega concluida com atividade aberta", () => falha({ "01-a.md": demanda({ status: "concluida" }) }, /em aberto/));
 test("pasta inexistente devolve código 2", () => assert.equal(spawnSync("node", [script, "/nao/existe"]).status, 2));
+test("avisa, sem reprovar, demanda com mais de 8 atividades", () => {
+  const lista = (n) => Array.from({ length: n }, (_, i) => `- [ ] ${i + 1}. X (CA1)`).join("\n");
+  const grande = rodar({ "01-a.md": demanda({ atividades: lista(9) }) });
+  assert.equal(grande.codigo, 0, grande.saida);
+  assert.match(grande.saida, /AVISO .*9 atividades/);
+  assert.doesNotMatch(rodar({ "01-a.md": demanda({ atividades: lista(8) }) }).saida, /AVISO/);
+});
+test("aceita citar critério de outra demanda, sem contá-lo como atendido", () => {
+  for (const ref of ["CA9 da 03", "CA9 da demanda 03", "CA8 e CA9 da 03"]) {
+    const r = rodar({ "01-a.md": demanda({ atividades: `- [ ] 1. Ajustar o teste do ${ref} (CA1)` }) });
+    assert.equal(r.codigo, 0, r.saida);
+  }
+  falha({ "01-a.md": demanda({ atividades: "- [ ] 1. Ajustar o teste do CA1 da 03" }) }, /CA1 não é atendido/);
+});

@@ -4,12 +4,12 @@ titulo: Histórico de empréstimos
 tipo: funcionalidade
 status: pronta
 tamanho: P
-depende_de: ["01"]
+depende_de: ["02"]
 ---
 
 # 05 - Histórico de empréstimos
 
-> Para quem implementa: confira se as demandas em `depende_de` estão `concluida`. Leia antes o `README.md` desta pasta (tecnologia, convenções e decisões). Mude `status` para `em-andamento`, marque cada atividade ao terminar e mude para `concluida` quando a verificação passar. Se algo aqui contradizer o código, pare e avise em vez de adivinhar.
+> Para quem implementa: leia antes o `README.md` desta pasta. Comece só se as demandas em `depende_de` estiverem `concluida`. Mude `status` para `em-andamento`, marque cada atividade ao terminar e mude para `concluida` quando a verificação passar. Atividade com `[usuário]` depende de uma pessoa: peça e espere. Se algo aqui contradizer o código, pare e avise em vez de adivinhar.
 
 ## Motivo
 
@@ -27,23 +27,27 @@ Quando uma ferramenta aparece quebrada ou some depois da devolução, o respons�
   - Dado "Serra" com `ativa = 0` e um empréstimo antigo, quando abro o filtro, então posso escolher "Serra" e ver o empréstimo
 - **CA5** - Limites
   - Dado nenhum resultado, então vejo "Nenhum empréstimo encontrado"
-  - Dado 120 empréstimos, quando abro sem filtro, então vejo os 100 mais recentes e "Mostrando os 100 mais recentes"
+  - Dado 101 empréstimos, com ou sem filtro, então vejo os 100 mais recentes e "Mostrando os 100 mais recentes"; com exatamente 100, vejo todos, sem essa mensagem
   - Dado um filtro com valor que não existe ou não é número, então vejo "Nenhum empréstimo encontrado", sem erro 500
+  - Dado um filtro vazio, como em `?ferramenta=3&apartamento=`, então ele é ignorado
+- **CA6** - Quem registrou
+  - Dado que João emprestou e Maria recebeu a devolução, então a linha mostra os dois; dado um registro sem essa informação, então aparece sem ela e sem erro
 
 ## Orientação técnica
 
 - **Onde mexer**: `src/app.tsx`, `src/emprestimos.ts` e `src/telas/` (criados na 01), com uma tela nova de histórico
 - **Seguir o padrão de**: a lista da tela inicial e os testes dela
-- **Contrato**: `GET /historico?ferramenta=ID&apartamento=ID`, os dois opcionais, com link a partir da tela inicial. Os filtros são dois campos de escolha num formulário GET
+- **Contrato**: `GET /historico?ferramenta=ID&apartamento=ID`, os dois opcionais, com link a partir da tela inicial. Os filtros são dois campos de escolha num formulário GET, com as opções "Todas" e "Todos", que enviam valor vazio
 - **Decisões**:
   - Uma tela com dois filtros, em vez de uma por ferramenta e outra por apartamento, porque a consulta e a lista são as mesmas.
   - O endereço leva só números internos, nunca nome ou telefone de morador.
-- Se a demanda 02 já estiver `concluida`, mostre também quem registrou a saída e a volta (`emprestado_por`, `devolvido_por`), quando houver.
+  - Busque 101 registros para saber se há mais de 100. Mesma data e hora: o `id` maior vem primeiro.
+  - Quem registrou vem de `emprestado_por` e `devolvido_por`, criados na 02.
 
 ## Atividades
 
-- [ ] 1. Criar a consulta com filtros opcionais e limite de 100, com testes dos filtros, da ordem e do limite (CA1, CA2, CA3, CA5)
-- [ ] 2. Criar a tela, os filtros e o link na tela inicial, com testes de ferramenta desativada, lista vazia e filtro inválido (CA1, CA4, CA5)
+- [ ] 1. Criar a consulta com filtros opcionais e limite de 100, com testes dos filtros, inclusive vazios, da ordem e do limite (CA1, CA2, CA3, CA5)
+- [ ] 2. Criar a tela, os filtros e o link na tela inicial, com testes de ferramenta desativada, lista vazia, filtro inválido e registro sem responsável (CA1, CA4, CA5, CA6)
 
 ## Verificação
 
@@ -57,7 +61,7 @@ Empreste e devolva "Escada" ao 101, empreste ao 102, abra o histórico pela tela
 
 ## Premissas
 
-- Os registros ficam guardados sem prazo para apagar. Se o condomínio definir um prazo para dados de moradores, será uma nova demanda.
+- Os registros ficam guardados sem prazo, como diz o `README.md`. Se o condomínio definir um prazo, será uma nova demanda.
 
 ## Fora do escopo
 
