@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: projeto-novo-sem-respostas
+expected_outcome: |
+  Índice mais demandas por entrega em refinamento/, com premissas registradas.

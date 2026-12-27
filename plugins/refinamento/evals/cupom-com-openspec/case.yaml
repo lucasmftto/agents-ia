@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: cupom-com-openspec
+expected_outcome: |
+  Uma mudança OpenSpec por demanda, válida, com a ordem registrada em um índice.
+context:
+  scaffold_script: place-files.sh

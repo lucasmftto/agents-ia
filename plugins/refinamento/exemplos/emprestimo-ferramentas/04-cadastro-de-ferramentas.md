@@ -1,0 +1,70 @@
+---
+id: "04"
+titulo: Cadastro de ferramentas
+tipo: funcionalidade
+status: pronta
+tamanho: P
+depende_de: ["01"]
+---
+
+# 04 - Cadastro de ferramentas
+
+> Para quem implementa: confira se as demandas em `depende_de` estão `concluida`. Leia antes o `README.md` desta pasta (tecnologia, convenções e decisões). Mude `status` para `em-andamento`, marque cada atividade ao terminar e mude para `concluida` quando a verificação passar. Se algo aqui contradizer o código, pare e avise em vez de adivinhar.
+
+## Motivo
+
+O condomínio compra, perde e aposenta ferramentas. O responsável precisa manter a lista sem depender de quem programa e sem perder os registros antigos.
+
+## Critérios de aceite
+
+- **CA1** - Ver todas
+  - Dado "Escada" emprestada, "Furadeira 1" disponível e "Serra" desativada, quando abro `/ferramentas`, então vejo as três em ordem alfabética, com "Emprestada", "Disponível" e "Desativada"
+- **CA2** - Incluir
+  - Dado que não existe "Furadeira 3", quando incluo, então ela aparece na lista e no formulário de empréstimo
+  - Dado nome vazio ou com mais de 60 caracteres, quando envio, então recebo 400 e nada é gravado
+- **CA3** - Nome único
+  - Dado "Furadeira 1", ativa ou desativada, quando incluo ou renomeio outra para " furadeira 1 ", então recebo 409 com "Já existe uma ferramenta com esse nome"
+- **CA4** - Renomear
+  - Dado "Escada" emprestada ao 101, quando renomeio para "Escada 5 m", então a tela inicial mostra "Escada 5 m" com o 101
+- **CA5** - Desativar e reativar
+  - Dado "Serra" disponível, quando desativo, então ela some do formulário de empréstimo e continua em `/ferramentas`; quando reativo, volta ao formulário
+  - Dado "Escada" emprestada, quando tento desativar, então recebo 409 com "Registre a devolução antes de desativar"
+  - Dado "Serra" desativada depois que o formulário foi aberto, quando envio o empréstimo dela, então recebo 400 e nada é gravado
+
+## Orientação técnica
+
+- **Onde mexer**: `src/app.tsx`, `src/telas/` e `src/emprestimos.ts` (criados na 01); novos `src/ferramentas.ts` e a tela de ferramentas. A coluna `ferramentas.ativa` já existe
+- **Seguir o padrão de**: formulário, validação e testes de empréstimo da 01
+- **Contrato**:
+  - `GET /ferramentas`: lista e formulário de inclusão, com link a partir da tela inicial
+  - `POST /ferramentas` e `POST /ferramentas/:id`: campo `nome`; 303, 400, 404 ou 409
+  - `POST /ferramentas/:id/desativar` e `POST /ferramentas/:id/reativar`: 303, 404 ou 409
+- **Decisões**:
+  - Não existe excluir, porque apagaria a referência dos empréstimos antigos.
+  - A desativação confere o empréstimo aberto na própria instrução de `UPDATE`, para não falhar se um empréstimo entrar ao mesmo tempo.
+
+## Atividades
+
+- [ ] 1. Criar a lista com situação e o link na tela inicial, com teste (CA1)
+- [ ] 2. Criar a inclusão, com testes de sucesso, tamanho e nome repetido (CA2, CA3)
+- [ ] 3. Criar a renomeação, com testes de nome repetido e de ferramenta emprestada; avisar no `README.md` da raiz sobre reimportar o CSV (CA3, CA4)
+- [ ] 4. Criar desativar e reativar, com testes dos casos do CA5; conferir que a gravação do empréstimo recusa ferramenta inativa (CA5)
+
+## Verificação
+
+```bash
+npm test
+npm run typecheck
+npm run dev
+```
+
+Inclua "Furadeira 3", empreste, tente desativar e veja a recusa; devolva, desative e confirme que ela sumiu do formulário de empréstimo.
+
+## Premissas
+
+- Porteiro e zelador podem cadastrar.
+- Depois desta demanda, a lista de ferramentas é mantida pela tela. Importar de novo o CSV recriaria com o nome antigo uma ferramenta renomeada; avise isso no `README.md` da raiz.
+
+## Fora do escopo
+
+- Foto, categoria, valor, etiqueta impressa e tela de apartamentos (a lista muda raramente; inclua o nome em `dados/apartamentos.csv` e use `npm run importar`).

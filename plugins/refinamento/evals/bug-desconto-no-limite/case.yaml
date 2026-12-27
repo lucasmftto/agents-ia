@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: bug-desconto-no-limite
+expected_outcome: |
+  Uma única demanda de bug, com a causa confirmada, o mesmo erro encontrado na prévia do carrinho e nenhum código alterado.
+context:
+  scaffold_script: place-files.sh

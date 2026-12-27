@@ -1,0 +1,12 @@
+{
+  "name": "agents-ia",
+  "description": "Plugins, skills e instruções para desenvolvimento com agentes de IA.",
+  "owner": { "name": "Lucas Favaretto" },
+  "plugins": [
+    {
+      "name": "refinamento",
+      "source": "./plugins/refinamento",
+      "description": "Refina ideias de projeto, funcionalidades e bugs em demandas prontas para outro agente implementar."
+    }
+  ]
+}
